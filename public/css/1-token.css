@@ -139,7 +139,7 @@
         --spacing-body-padding-inline: 6.5rem; /* 104 px */
         --spacing-header-padding-inline: 4rem; /* 64px */
         --spacing-header-padding-block: 1.25rem; /* 20px */
-        --spacing-header-gap: 2rem; /* 32 */
+        --spacing-header-gap: 0.75rem; /* 12px anciennement 32px */
         --spacing-footer-padding-inline: 6.5rem; /* 104 px */
         --spacing-footer-padding-block: 5rem; /* 80px */
         --spacing-section-padding-inline: 6.5rem; /* 104 px */

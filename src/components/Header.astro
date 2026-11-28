@@ -3,14 +3,54 @@
 ---
 
 <header class="header">
-        <div class="header__container">
+    <div class="header__container header__container--mobile-tablet">
+        <!-- Mobile & Tablet Header -->
+        <button type="button" class="header__overlay-opening" aria-label="Open menu overlay">
+            <img src="/asset/graphics/icons/icon-burger-menu.svg" alt="" class="header__burger-icon">
+        </button>
+    </div>
 
-            <!-- Mobile & Tablet Header -->
-            <button type="button" class="header__overlay-opening" aria-label="Open Menu Overlay">
-                <img src="/asset/graphics/logos/logo-neutral-100.svg" alt="" class="header__logo">
+    <!-- Mobile & Tablet Header -->
+    <div class="header__overlay">
+        <div class="header__head">
+            <button type="button" class="header__overlay-closing" aria-label="Close menu overlay">
+                <img src="/asset/graphics/icons/icon-close-light.svg" alt="" class="header__exit-button">
             </button>
+        </div>
 
-            <!-- Mobile, Tablet & Desktop Header -->
+        <nav class="header__nav-menu--mobile-tablet">
+            <h1 class="header__title">Menu</h1>
+
+            <ul class="header__nav-list--mobile-tablet">
+                <li class="nav__item"><a href="/" class="nav__link">Home</a></li>
+                <li class="nav__item"><a href="/about" class="nav__link">Who Am I?</a></li>
+
+                <li class="nav__item nav__item--has-sublist">
+                    <span class="nav__link">My work</span>
+                    <div class="nav__sublist-container">
+                        <span class="nav__sublist-stroke" aria-hidden="true"></span>
+                        <ul class="nav__sublist">
+                            <li class="dropdown__nav-item"><a href="/my-ux-ui-projects" class="nav__link">My UX/UI Projects</a></li>
+                            <li class="dropdown__nav-item"><a href="/my-3d-project" class="nav__link">My 3D Creations</a></li>
+                            <li class="dropdown__nav-item"><a href="/my-branding-projects" class="nav__link">My Logotypes</a></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="nav__item"><a href="/my-references" class="nav__link">My References</a></li>
+            </ul>
+
+            <div class="header__contact-button">
+                <a href="/contact" class="nav__link">Contact me</a>
+            </div>
+        </nav>
+    </div>
+    
+
+
+        <div class="header__container header__container--desktop">
+
+            <!-- Desktop Header -->
             <nav class="header__nav">
                 <a href="/" class="header__home-link" aria-label="Go to Home Page"><img src="/asset/graphics/logos/logo-neutral-100.svg" alt="" class="nav__logo"></a>
                 <ul class="header__nav-list">
@@ -25,10 +65,10 @@
                         My Work
                         <img src="/asset/graphics/icons/icon-arrow-dropdown-disabled.svg" 
                             alt="" aria-hidden="true" 
-                            class="nav__icon--disabled">
+                            class="nav__icon nav__icon--disabled">
                         <img src="/asset/graphics/icons/icon-arrow-dropdown-abled.svg" 
                             alt="" aria-hidden="true" 
-                            class="nav__icon--abled">
+                            class="nav__icon nav__icon--abled">
                     </button>
                         
                         <!-- Dropdown Menu -->
@@ -47,4 +87,161 @@
             </nav>
 
         </div>
-    </header>
+</header>
+
+<script is:inline>
+    const openBtn = document.querySelector('.header__overlay-opening');
+    const closeBtn = document.querySelector('.header__overlay-closing');
+    const triggerContainer = document.querySelector('.header__container--mobile-tablet');
+    const overlay = document.querySelector('.header__overlay');
+    const overlayLinks = overlay?.querySelectorAll('a');
+
+    function openOverlay() {
+        overlay?.classList.add('is-open');
+        triggerContainer?.classList.add('is-hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeOverlay() {
+        overlay?.classList.remove('is-open');
+        triggerContainer?.classList.remove('is-hidden');
+        document.body.style.overflow = '';
+    }
+
+    // 1. Ouvre au clic sur le bouton burger
+    openBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openOverlay();
+    });
+
+    // 2. Ferme au clic sur la croix
+    closeBtn?.addEventListener('click', closeOverlay);
+
+    // 3. Ferme au clic en dehors de l'overlay
+    document.addEventListener('click', (e) => {
+        if (overlay?.classList.contains('is-open') && e.target instanceof Node && !overlay.contains(e.target)) {
+            closeOverlay();
+        }
+    });
+
+    // 4. Ferme l'overlay dès qu'on clique sur un lien du menu (ex: Contact me)
+    overlayLinks?.forEach((link) => {
+        link.addEventListener('click', closeOverlay);
+    });
+
+    // 5. Sécurité pour le retour arrière navigateur (bfcache sur mobile/Safari)
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+            closeOverlay();
+        }
+    });
+
+    // 6. Détection automatique du contraste sous le header (5 points répartis)
+    const headerEl = document.querySelector('.header');
+
+    function getEffectiveBgColor(x, y) {
+        const stack = document.elementsFromPoint(x, y);
+
+        for (const el of stack) {
+            if (headerEl?.contains(el)) continue;
+
+            const bg = getComputedStyle(el).backgroundColor;
+            if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') continue;
+
+            const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+            if (match) {
+                const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+                if (alpha > 0.4) {
+                    return {
+                        r: parseInt(match[1], 10),
+                        g: parseInt(match[2], 10),
+                        b: parseInt(match[3], 10)
+                    };
+                }
+            }
+        }
+        return null;
+    }
+
+    function isLightColor({ r, g, b }) {
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        return brightness > 155;
+    }
+
+    function updateHeaderContrast() {
+        if (!headerEl) return;
+
+        // On récupère le conteneur visible (desktop ou mobile/tablette)
+        const desktopContainer = document.querySelector('.header__container--desktop');
+        const mobileContainer = document.querySelector('.header__container--mobile-tablet');
+        const activeContainer = (desktopContainer && desktopContainer.offsetParent !== null)
+            ? desktopContainer
+            : mobileContainer;
+
+        if (!activeContainer || activeContainer.offsetParent === null) return;
+
+        const rect = activeContainer.getBoundingClientRect();
+        const sampleY = rect.top + rect.height / 2;
+
+        // Sur mobile (bouton rond étroit), on teste le centre ; sur desktop, 5 points sur la largeur
+        const ratios = activeContainer === desktopContainer ? [0.15, 0.32, 0.5, 0.68, 0.85] : [0.5];
+        const threshold = activeContainer === desktopContainer ? 2 : 1;
+        let lightHits = 0;
+
+        for (const r of ratios) {
+            const sampleX = rect.left + rect.width * r;
+            const bgColor = getEffectiveBgColor(sampleX, sampleY);
+            if (bgColor && isLightColor(bgColor)) {
+                lightHits++;
+            }
+        }
+
+        headerEl.classList.toggle('header--light-bg', lightHits >= threshold);
+    }
+
+    let ticking = false;
+    function onScrollOrResize() {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateHeaderContrast();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize);
+    document.addEventListener('DOMContentLoaded', updateHeaderContrast);
+    updateHeaderContrast();
+
+        // 7. Dropdown Desktop ("My Work")
+    const dropdownTrigger = document.querySelector('.nav__dropdown-trigger');
+    const dropdownMenu = document.querySelector('.nav__dropdown');
+
+    function closeDropdown() {
+        dropdownTrigger?.setAttribute('aria-expanded', 'false');
+        dropdownMenu?.classList.remove('is-open');
+    }
+
+    dropdownTrigger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isExpanded = dropdownTrigger.getAttribute('aria-expanded') === 'true';
+        dropdownTrigger.setAttribute('aria-expanded', String(!isExpanded));
+        dropdownMenu?.classList.toggle('is-open', !isExpanded);
+    });
+
+    // Ferme au clic en dehors ou avec la touche Échap
+    document.addEventListener('click', (e) => {
+        if (dropdownMenu?.classList.contains('is-open') && e.target instanceof Node && !dropdownMenu.contains(e.target)) {
+            closeDropdown();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeDropdown();
+            closeOverlay();
+        }
+    });
+</script>
