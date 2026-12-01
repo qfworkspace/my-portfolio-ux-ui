@@ -1,20 +1,23 @@
 ---
-// src/components/WorkCard.astro
 interface Props {
   href: string;
   imageSrc: string;
   imageAlt: string;
   title: string;
+  subtitle?: string;
   tags?: string[];
 }
 
-const { href, imageSrc, imageAlt, title, tags = [] } = Astro.props;
+const { href, imageSrc, imageAlt, title, subtitle, tags = [] } = Astro.props;
 ---
 
 <a href={href} class="work__card">
     <img src={imageSrc} alt={imageAlt} class="card__preview-picture" />
     <div class="card__content">
-        <h3 class="card__title">{title}</h3>
+        <div class="card__header">
+            <h3 class="card__title">{title}</h3>
+            {subtitle && <p class="card__subtitle">{subtitle}</p>}
+        </div>
         {tags.length > 0 && (
             <div class="card__tag-container">
                 {tags.map((tag) => (

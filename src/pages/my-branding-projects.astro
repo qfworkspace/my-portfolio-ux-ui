@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import WorkCard from '../components/WorkCard.astro';
 ---
 
 <Layout title="My Branding Projects">
@@ -58,74 +59,32 @@ import Layout from '../layouts/Layout.astro';
                 <h2 class="work__nav-title">My featured projects</h2>
                 <nav class="work__grid">
 
-                    <a 
-                    href="/my-branding-projects/dearest-noor"
-                    class="work__card">
-                        <img 
-                        src="/asset/images/bg-project-preview.png"
-                        alt="Project preview"
-                        class="card__preview-picture">
-                        <div class="card__content">
-                            <h3 class="card__title">Dearest Noor</h3>
-                            <div class="card__tag-container">
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag1</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag2</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag3</p>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
+                    <WorkCard 
+                    href="/my-branding-projects/sirme" 
+                    imageSrc="/asset/images/bg-project-preview.png" 
+                    imageAlt="Sirmé preview" 
+                    title="Sirmé" 
+                    subtitle="Botanical Hair-Care Brand Identity"
+                    tags={["Brand Guidelines", "Color Nomenclature", "Product Mockups"]} 
+                    />
 
-                    <a
-                    href="/my-branding-projects/arq" 
-                    class="work__card">
-                        <img 
-                        src="/asset/images/bg-project-preview.png"
-                        alt="Project preview"
-                        class="card__preview-picture">
-                        <div class="card__content">
-                            <h3 class="card__title">ARQ</h3>
-                            <div class="card__tag-container">
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag1</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag2</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag3</p>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
+                    <WorkCard 
+                    href="/my-branding-projects/dearest-noor" 
+                    imageSrc="/asset/images/bg-project-preview.png" 
+                    imageAlt="Dearest Noor preview" 
+                    title="Dearest Noor" 
+                    subtitle="Editorial & Visual Identity Direction"
+                    tags={["Brand Identity", "Editorial Direction", "Visual Assets"]} 
+                    />
 
-                    <a 
-                    href="/my-branding-projects/sirme"
-                    class="work__card">
-                        <img 
-                        src="/asset/images/bg-project-preview.png"
-                        alt="Project preview"
-                        class="card__preview-picture">
-                        <div class="card__content">
-                            <h3 class="card__title">Sirmé</h3>
-                            <div class="card__tag-container">
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag1</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag2</p>
-                                </div>
-                                <div class="tag-container">
-                                    <p class="card__tag">Tag3</p>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
+                    <WorkCard 
+                    href="/my-branding-projects/arq-agency" 
+                    imageSrc="/asset/images/bg-project-preview.png" 
+                    imageAlt="ARQ Agency preview" 
+                    title="ARQ Agency" 
+                    subtitle="Branding & Digital Marketing Agency"
+                    tags={["Brand Strategy", "Typography System", "Visual Guidelines"]} 
+                    />
                 </nav>
             </section>
         </div>

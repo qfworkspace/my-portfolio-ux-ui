@@ -202,10 +202,24 @@
     align-items: flex-start;
 }
 
+.card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
 .card__title {
     font-size: var(--fs-body);
     font-family: var(--font-family-paragraph);
     text-transform: none;
+}
+
+.card__subtitle {
+    font-size: var(--fs-body);
+    font-family: var(--font-family-paragraph);
+    font-style: italic;
+    color: var(--fc-global-dark);
 }
 
 .card__tag-container {

@@ -1,35 +1,77 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ProjectTags from '../components/ProjectTags.astro';
+import FeaturedProjects from '../components/FeaturedProjects.astro';
 ---
 
-<Layout title="Acknowledgements – Work In Progress" showFooter={false}>
-    <div class="wip-page">
+<Layout 
+    title="Behind the Design - Consumer Psychology" 
+    bodyClass="bonus-page" 
+    mainClass="bonus-page__main">
 
-        <div class="wip-page__main" id="wip-placeholder">
-
-            <section class="section wip-page__content">
-                <!-- Top Star Divider -->
-                <div class="wip-page__divider" aria-hidden="true">
-                    <span class="wip-page__star">★</span>
-                    <span class="wip-page__star">★</span>
-                    <span class="wip-page__star">★</span>
-                </div>
-
-                <!-- Main Heading -->
-                <h1 class="wip-page__title">Work in<br>Progress</h1>
-
-                <!-- Subtitle -->
-                <p class="wip-page__description">
-                    I'm making lots of improvements and will be back soon.
+    <Breadcrumb currentPage="Behind the Design" />
+    
+    <section class="hero-section">
+        <h1 class="hero-section__title">Behind the Design &ndash;<br/> Consumer Psychology in Action</h1>
+        
+        <ProjectTags tags={['Consumer Psychology', 'Cognitive Biases', 'Behavioral UX', 'Information Architecture']} />
+        
+        <div class="hero-section__text-container">
+            <h2 class="text-container__title">Why This Page Exists</h2>
+            <div class="text-container__description">
+                <p class="text-justify hero-section__subtitle">
+                    <strong>A portfolio shouldn't just talk about UX strategy—it should prove it through the experience itself.</strong>
                 </p>
+                <p class="text-justify hero-section__description">
+                    As a Product &amp; UX/UI Designer specialized in user psychology, I treated my own portfolio as a live behavioral case study. Every interaction, visual hierarchy, and transition you just experienced was intentionally crafted to reduce cognitive load, spark curiosity, and build immediate trust. Here is a breakdown of the psychological principles behind the interface.
+                </p>
+            </div>
+        </div>
+    </section>
 
-                <!-- Action Link -->
-                <a href="index.html" class="btn btn--primary wip-page__cta">
-                    Back to Home
-                </a>
-            </section>
-
+    <section class="section project-breakdown bonus-breakdown">
+        <div class="case-study-block">
+            <h2 class="case-study-block__title">01. Active Engagement &amp; The Generation Effect</h2>
+            <p class="text-justify">
+                <strong>Applied in:</strong> The homepage ice-breaker quiz (<em>"Let's break the ice"</em>).
+            </p>
+            <p class="text-justify">
+                Recruiters scan dozens of portfolios a day, often skimming passive "About Me" paragraphs in seconds. By opening with a short, playful <em>Two Truths and a Lie</em> interaction, I replaced passive reading with active participation. In cognitive psychology, the <strong>Generation Effect</strong> shows that people remember information significantly better when they actively interact with it rather than passively reading it. Immediate micro-feedback (gentle shake on error, instant reveal on success) turns a standard introduction into a memorable first impression.
+            </p>
         </div>
 
-    </div>
+        <div class="case-study-block">
+            <h2 class="case-study-block__title">02. Cognitive Load Reduction &amp; Visual Cleanliness</h2>
+            <p class="text-justify">
+                <strong>Applied in:</strong> Self-dismissing UI states and progressive disclosure.
+            </p>
+            <p class="text-justify">
+                Once a user completes the introductory quiz, keeping it on screen would only add visual clutter and force unnecessary scrolling. Inspired by <strong>Sweller's Cognitive Load Theory</strong>, the quiz gracefully collapses once completed, smoothly bringing my core value proposition into focus. Throughout the site, card-based grouping (<strong>Law of Common Region</strong>) and generous spacing ensure that complex case studies remain effortless to scan.
+            </p>
+        </div>
+
+        <div class="case-study-block">
+            <h2 class="case-study-block__title">03. Social Proof &amp; Authority Bias</h2>
+            <p class="text-justify">
+                <strong>Applied in:</strong> The <em>My References</em> section and direct recommendation viewer.
+            </p>
+            <p class="text-justify">
+                Hiring or collaborating with a designer always involves perceived risk. To lower this psychological friction, I surfaced third-party validation—academic mentors, client feedback, and verifiable letters of recommendation—without forcing users to leave the ecosystem or hunt for external links. Leveraging <strong>Social Proof</strong> and <strong>Authority Bias</strong> early in the journey reassures decision-makers through credible, tangible evidence.
+            </p>
+        </div>
+
+        <div class="case-study-block">
+            <h2 class="case-study-block__title">04. Processing Fluency &amp; Aesthetic-Usability Effect</h2>
+            <p class="text-justify">
+                <strong>Applied in:</strong> Typography, contrast balance, and mobile-first architecture.
+            </p>
+            <p class="text-justify">
+                According to the <strong>Aesthetic-Usability Effect</strong>, users perceive visually harmonious interfaces as more intuitive and trustworthy. By combining calm, low-stimulation visual tokens, clear typographic hierarchy, and predictable navigation patterns (<strong>Jakob's Law</strong>), the interface maximizes <strong>Processing Fluency</strong>—allowing visitors to focus entirely on the substance of my work rather than figuring out how to navigate it.
+            </p>
+        </div>
+    </section>
+
+    <FeaturedProjects />
+
 </Layout>
