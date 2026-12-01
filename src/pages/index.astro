@@ -56,9 +56,13 @@ import Layout from '../layouts/Layout.astro';
                                 <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
                             </button>
                             <button type="button" class="quiz-option" data-correct="true">
-                                <img src="/asset/graphics/icons/bagde-quiz-true.svg" alt="" class="badge badge--true">
+                                <img src="/asset/graphics/icons/badge-quiz-true.svg" alt="" class="badge badge--true">
                                 <span class="question-indicator">C</span>
-                                <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question question--default">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question-reveal">
+                                    <strong>Lie!</strong>
+                                    <span>Your explanation text goes here.</span>
+                                </span>
                             </button>
                         </div>
                     
@@ -75,9 +79,13 @@ import Layout from '../layouts/Layout.astro';
                                 <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
                             </button>
                             <button type="button" class="quiz-option" data-correct="true">
-                                <img src="/asset/graphics/icons/bagde-quiz-true.svg" alt="" class="badge badge--true">
+                                <img src="/asset/graphics/icons/badge-quiz-true.svg" alt="" class="badge badge--true">
                                 <span class="question-indicator">C</span>
-                                <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question question--default">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question-reveal">
+                                    <strong>Lie!</strong>
+                                    <span>Your explanation text goes here.</span>
+                                </span>
                             </button>
                         </div>
 
@@ -89,9 +97,13 @@ import Layout from '../layouts/Layout.astro';
                                 <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
                             </button>
                             <button type="button" class="quiz-option" data-correct="true">
-                                <img src="/asset/graphics/icons/bagde-quiz-true.svg" alt="" class="badge badge--true">
+                                <img src="/asset/graphics/icons/badge-quiz-true.svg" alt="" class="badge badge--true">
                                 <span class="question-indicator">B</span>
-                                <span class="question">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question question--default">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque ut orci ante ?</span>
+                                <span class="question-reveal">
+                                    <strong>Lie!</strong>
+                                    <span>Your explanation text goes here.</span>
+                                </span>
                             </button>
                             <button type="button" class="quiz-option" data-correct="false">
                                 <img src="/asset/graphics/icons/badge-quiz-false.svg" alt="" class="badge badge--false">
@@ -110,6 +122,10 @@ import Layout from '../layouts/Layout.astro';
                     </div>
                 </div>
                 
+                <p class="quiz-completion-message" aria-live="polite">
+                    Now you know a little more about me!
+                </p>
+
             </div>
         </section>
 
@@ -155,3 +171,109 @@ import Layout from '../layouts/Layout.astro';
     </div>
 
 </Layout>
+
+<script is:inline>
+    const section = document.querySelector('.ice-breaking');
+    const title = document.querySelector('.ice-breaking__title');
+    const subtitle = document.querySelector('.ice-breaking__subtitle');
+    const carouselContainer = document.querySelector('.quiz-carousel-container');
+    const slides = Array.from(document.querySelectorAll('.quiz-slide'));
+    const indicators = Array.from(document.querySelectorAll('.carousel-page-indicator__progress'));
+    const completionMessage = document.querySelector('.quiz-completion-message');
+
+    if (section && slides.length) {
+        function goToSlide(nextIndex) {
+            carouselContainer?.classList.add('is-fading');
+
+            setTimeout(() => {
+                slides.forEach((slide, idx) => {
+                    const isTarget = idx === nextIndex;
+                    slide.classList.toggle('quiz-slide--active', isTarget);
+                    slide.classList.toggle('quiz-slide--inactive', !isTarget);
+                });
+
+                indicators.forEach((dot, idx) => {
+                    dot.classList.toggle('carousel-page-indicator__progress--active', idx === nextIndex);
+                });
+
+                carouselContainer?.classList.remove('is-fading');
+            }, 400);
+        }
+
+        function finishQuiz() {
+            const container = document.querySelector('.ice-breaking__container');
+
+            // 1. On mémorise et verrouille les dimensions exactes de la section ET de la carte
+            const sectionHeight = `${section.offsetHeight}px`;
+            section.style.minHeight = sectionHeight;
+            section.style.maxHeight = sectionHeight;
+
+            if (container) {
+                container.style.width = `${container.offsetWidth}px`;
+                container.style.height = `${container.offsetHeight}px`;
+            }
+
+            title?.classList.add('is-fading');
+            subtitle?.classList.add('is-fading');
+            carouselContainer?.classList.add('is-fading');
+
+            setTimeout(() => {
+                // 2. On masque l'ancien contenu : la carte garde sa taille et centre le message
+                if (title) title.style.display = 'none';
+                if (subtitle) subtitle.style.display = 'none';
+                if (carouselContainer) carouselContainer.style.display = 'none';
+                completionMessage?.classList.add('is-visible');
+
+                // 3. Après 3s de lecture, on replie toute la section en douceur
+                setTimeout(() => {
+                    void section.offsetHeight;
+                    section.style.maxHeight = '0px';
+                    section.style.minHeight = '0px';
+                    section.classList.add('is-dismissed');
+
+                    setTimeout(() => {
+                        section.remove();
+                    }, 850);
+                }, 3000);
+            }, 400);
+        }
+
+        slides.forEach((slide, slideIdx) => {
+            const options = Array.from(slide.querySelectorAll('.quiz-option'));
+
+            options.forEach((option) => {
+                option.addEventListener('click', () => {
+                    if (slide.dataset.locked === 'true') return;
+
+                    const isCorrect = option.dataset.correct === 'true';
+
+                    if (!isCorrect) {
+                        option.classList.remove('is-wrong');
+                        void option.offsetWidth;
+                        option.classList.add('is-wrong');
+
+                        // Revient à l'état normal après 1 seconde
+                        setTimeout(() => {
+                            option.classList.remove('is-wrong');
+                        }, 1000);
+                        return;
+                    }
+
+                    slide.dataset.locked = 'true';
+                    options.forEach((btn) => (btn.disabled = true));
+                    option.classList.remove('is-wrong');
+                    option.classList.add('is-correct');
+
+                    // Laisse 3 secondes pour lire la révélation
+                    setTimeout(() => {
+                        if (slideIdx < slides.length - 1) {
+                            goToSlide(slideIdx + 1);
+                        } else {
+                            finishQuiz();
+                        }
+                    }, 3000);
+                });
+            });
+        });
+    }
+</script>
